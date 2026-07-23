@@ -268,7 +268,8 @@ function nudgeVolume(delta) {
 }
 
 document.addEventListener("keydown", (e) => {
-  if (e.ctrlKey && ["1", "2", "3", "4"].includes(e.key)) {
+  // !altKey: AltGr terbaca sebagai Ctrl+Alt di Windows, jangan tabrak input teks
+  if (e.ctrlKey && !e.altKey && ["1", "2", "3", "4"].includes(e.key)) {
     e.preventDefault();
     snapTo(Number(e.key));
     return;
@@ -364,7 +365,7 @@ async function fetchTitle(id) {
     const data = await res.json();
     const list = loadHistory();
     const item = list.find((v) => v.id === id);
-    if (item && data.title && item.title !== data.title) {
+    if (item && typeof data.title === "string" && data.title && item.title !== data.title) {
       item.title = data.title;
       saveHistory(list);
       renderHistory();

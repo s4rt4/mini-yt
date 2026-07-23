@@ -133,7 +133,8 @@ fn show_main(app: &tauri::AppHandle) {
 fn toggle_main(app: &tauri::AppHandle) {
     use tauri::Manager;
     if let Some(w) = app.get_webview_window("main") {
-        if w.is_visible().unwrap_or(false) {
+        // window minimized tetap "visible" — perlakukan sebagai tersembunyi
+        if w.is_visible().unwrap_or(false) && !w.is_minimized().unwrap_or(false) {
             let _ = w.hide();
         } else {
             show_main(app);
